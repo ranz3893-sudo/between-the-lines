@@ -4,7 +4,7 @@ date: 2026-11-19
 description: Some words never leave the heart. They live in pauses, in silence,
   and in the spaces between two people.
 featured: false
-published: true
+published: false
 ---
 There are words that never find their way
 into the light,
