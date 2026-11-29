@@ -831,7 +831,7 @@ layout: null
                 <p>Small pieces of feeling, gathered into words. Read slowly; stay as long as you like.</p>
             </div>
             <div class="collection container">
-                {% assign poems_sorted = site.poems | sort: "date" | reverse %}
+                {% assign poems_sorted = site.poems | where: "published", true | sort: "date" | reverse %}
                 {% for item in poems_sorted %}
                   <article class="collection-card">
                     <p class="category">Poem{% if item.date %} · {{ item.date | date: "%d %b %Y" }}{% endif %}</p>
@@ -852,7 +852,7 @@ layout: null
                 <p>Thoughts on life, time, connection, and the things we understand only slowly.</p>
             </div>
             <div class="collection container">
-                {% assign reflections_sorted = site.reflections | sort: "date" | reverse %}
+                {% assign reflections_sorted = site.reflections | where: "published", true | sort: "date" | reverse %}
                 {% for item in reflections_sorted %}
                   <article class="collection-card">
                     <p class="category">Reflection{% if item.date %} · {{ item.date | date: "%d %b %Y" }}{% endif %}</p>
