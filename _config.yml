@@ -6,6 +6,8 @@ markdown: kramdown
 kramdown:
   hard_wrap: true
 permalink: pretty
+collections_dir: content
+
 collections:
   poems:
     output: true
