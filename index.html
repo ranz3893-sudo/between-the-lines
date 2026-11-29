@@ -867,7 +867,7 @@ layout: null
 
         <!-- INDIVIDUAL READING VIEW -->
         <section id="reading" class="page">
-            {% for item in site.poems %}
+            {% for item in site.poems | where: "published", true %}
               <article class="reading-view container" id="poem-{{ item.title | slugify }}">
                 <a href="#poems" class="reading-back">← Back to poems</a>
                 <p class="eyebrow">Poem · Between the Lines{% if item.date %} · {{ item.date | date: "%d %B %Y" }}{% endif %}</p>
@@ -875,7 +875,7 @@ layout: null
                 <div class="reading-content">{{ item.content | markdownify }}</div>
               </article>
             {% endfor %}
-            {% for item in site.reflections %}
+            {% for item in site.reflections | where: "published", true %}
               <article class="reading-view container" id="reflection-{{ item.title | slugify }}">
                 <a href="#reflections" class="reading-back">← Back to reflections</a>
                 <p class="eyebrow">Reflection · Between the Lines{% if item.date %} · {{ item.date | date: "%d %B %Y" }}{% endif %}</p>
