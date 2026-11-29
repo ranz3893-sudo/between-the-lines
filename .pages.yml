@@ -21,7 +21,7 @@ content:
       - name: featured
         label: Featured
         type: boolean
-        - name: published
+      - name: published
         label: Published
         type: boolean
       - name: body
