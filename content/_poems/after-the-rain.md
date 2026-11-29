@@ -3,6 +3,7 @@ title: After the Rain
 date: 2026-11-19
 description: A poem about letting the storm pass and finding the courage to begin again.
 featured: false
+published: true
 ---
 The clouds move on, the streets grow still,
 the leaves hold drops of silver light;
