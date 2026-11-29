@@ -3,12 +3,11 @@ media:
   input: media
   output: /media
 
-
 content:
   - name: poems
     label: Poems
     type: collection
-    path: content/poems
+    path: content/_poems
     fields:
       - name: title
         label: Poem Title
@@ -16,8 +15,11 @@ content:
       - name: date
         label: Date
         type: date
-      - name: published
-        label: Published
+      - name: description
+        label: Description
+        type: string
+      - name: featured
+        label: Featured
         type: boolean
       - name: body
         label: Your Poem
@@ -26,7 +28,7 @@ content:
   - name: reflections
     label: Reflections
     type: collection
-    path: content/reflections
+    path: content/_reflections
     fields:
       - name: title
         label: Reflection Title
@@ -37,8 +39,9 @@ content:
       - name: published
         label: Published
         type: boolean
+      - name: description
+        label: Description
+        type: string
       - name: body
         label: Your Reflection
         type: rich-text
-        
-
