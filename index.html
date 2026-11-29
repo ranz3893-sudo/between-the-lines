@@ -969,7 +969,7 @@ rel="stylesheet">
 
             function showPageFromHash() {
                 const hash = window.location.hash || "#home";
-                const readingId = hash.slice(1);
+                const readingId = decodeURIComponent(hash.slice(1));
                 const readingView = document.getElementById(readingId);
 
                 readingViews.forEach(view => view.classList.remove("open"));
