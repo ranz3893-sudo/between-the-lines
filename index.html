@@ -801,7 +801,10 @@ layout: null
                 </div>
 
                 <div class="writing-list">
-                    {% assign all_writing = site.poems | concat: site.reflections | sort: "date" | reverse %}
+                    
+{% assign published_poems = site.poems | where: "published", true %}
+{% assign published_reflections = site.reflections | where: "published", true %}
+{% assign all_writing = published_poems | concat: published_reflections | sort: "date" | reverse %}
                     {% for item in all_writing limit: 5 %}
                       {% assign item_kind = item.collection | capitalize %}
                       {% if item.collection == "poems" %}{% assign item_prefix = "poem" %}{% else %}{% assign item_prefix = "reflection" %}{% endif %}
