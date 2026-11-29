@@ -759,10 +759,13 @@ layout: null
             <section class="section featured">
                 <div class="container featured-inner">
 
-                    {% assign featured_poem = site.poems | where: "featured", true | first %}
-                    {% if featured_poem == nil %}
-                      {% assign featured_poem = site.poems | first %}
-                    {% endif %}
+                    
+{% assign published_poems = site.poems | where: "published", true %}
+{% assign featured_poem = published_poems | where: "featured", true | first %}
+{% if featured_poem == nil %}
+  {% assign featured_poem = published_poems | first %}
+{% endif %}
+
                     <div>
                         <p class="eyebrow featured-label">Featured poem</p>
                         {% if featured_poem %}
