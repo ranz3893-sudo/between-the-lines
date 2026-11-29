@@ -467,17 +467,37 @@ rel="stylesheet">
             line-height: 1.25;
         }
 
-        .reading-content {
-            margin-top: 40px;
-            font-family: var(--serif);
-            font-size: 18px;
-            line-height: 2.15;
-            white-space: pre-line;
-        }
+        
+.reading-content {
+    max-width: 680px;
+    margin: 40px auto 0;
+    padding-bottom: 80px;
+    font-family: var(--serif);
+    font-size: 19px;
+    line-height: 2;
+    letter-spacing: 0.1px;
+    white-space: pre-line;
+    overflow-wrap: break-word;
+}
 
-        .reading-content p + p {
-            margin-top: 25px;
-        }
+.reading-content p + p {
+    margin-top: 28px;
+}
+
+/* Comfortable mobile reading */
+@media (max-width: 600px) {
+    .reading-content {
+        margin-top: 28px;
+        font-size: 18px;
+        line-height: 2;
+        padding-bottom: 60px;
+    }
+
+    .reading-content p + p {
+        margin-top: 24px;
+    }
+}
+
 
         .poem-preview p + p {
             margin-top: 16px;
