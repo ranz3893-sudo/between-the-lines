@@ -892,7 +892,7 @@ rel="stylesheet">
                 {% assign poems_sorted = site.poems | where: "published", true | sort: "date" | reverse %}
                 {% for item in poems_sorted %}
                   <article class="collection-card">
-                    <p class="category">Poem{% if item.date %} · {{ item.date | date: "%d %b %Y" }}{% endif %}</p>
+                    <p class="category">Poem</p>
                     <h2><a href="#poem-{{ item.title | slugify }}" data-reading="poem-{{ item.title | slugify }}">{{ item.title | escape }} →</a></h2>
                     <p>{{ item.description | escape }}</p>
                   </article>
@@ -913,7 +913,7 @@ rel="stylesheet">
                 {% assign reflections_sorted = site.reflections | where: "published", true | sort: "date" | reverse %}
                 {% for item in reflections_sorted %}
                   <article class="collection-card">
-                    <p class="category">Reflection{% if item.date %} · {{ item.date | date: "%d %b %Y" }}{% endif %}</p>
+                    <p class="category">Reflection</p>
                     <h2><a href="#reflection-{{ item.title | slugify }}" data-reading="reflection-{{ item.title | slugify }}">{{ item.title | escape }} →</a></h2>
                     <p>{{ item.description | escape }}</p>
                   </article>
