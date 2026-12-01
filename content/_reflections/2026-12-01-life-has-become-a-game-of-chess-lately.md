@@ -1,6 +1,7 @@
 ---
 title: Life has become a game of chess lately
-published: false
+date: 2026-12-01
+published: true
 ---
 Life has become a game of chess lately.
 
