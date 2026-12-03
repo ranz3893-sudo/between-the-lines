@@ -317,37 +317,67 @@ rel="stylesheet">
 
         .writing-item {
             display: grid;
-            grid-template-columns: 110px 1fr auto;
+            grid-template-columns: 150px minmax(0, 1fr) auto;
             align-items: center;
-            gap: 25px;
-            padding: 25px 0;
+            gap: 26px;
+            padding: 27px 0;
             border-bottom: 1px solid var(--border);
+            transition: background-color 0.2s ease, padding 0.2s ease;
+        }
+
+        .writing-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+        }
+
+        .writing-type {
+            color: var(--accent);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
         }
 
         .writing-date {
             color: var(--muted);
-            font-size: 12px;
+            font-size: 11px;
         }
 
         .writing-title {
             font-family: var(--serif);
-            font-size: 23px;
+            font-size: 24px;
             font-weight: 400;
+            line-height: 1.4;
+            transition: color 0.2s ease;
         }
 
         .writing-description {
-            margin-top: 5px;
+            margin-top: 6px;
             color: var(--muted);
             font-size: 13px;
+            line-height: 1.65;
         }
 
         .writing-arrow {
             color: var(--muted);
             font-size: 20px;
+            transition: transform 0.2s ease, color 0.2s ease;
         }
 
-        .writing-item:hover .writing-title {
+        .writing-item:hover .writing-title,
+        .writing-item:hover .writing-arrow {
             color: var(--accent);
+        }
+
+        .writing-item:hover .writing-arrow {
+            transform: translate(3px, -3px);
+        }
+
+        .writing-item:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 5px;
         }
 
         /* =========================
@@ -866,11 +896,29 @@ rel="stylesheet">
             }
 
             .writing-item {
-                padding: 19px 0;
+                grid-template-columns: minmax(0, 1fr) auto;
+                gap: 9px 14px;
+                padding: 22px 0;
+            }
+
+            .writing-meta {
+                grid-column: 1 / -1;
+                flex-direction: row;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .writing-type {
+                font-size: 9px;
+                letter-spacing: 1.5px;
+            }
+
+            .writing-date {
+                font-size: 10px;
             }
 
             .writing-title {
-                font-size: 20px;
+                font-size: 21px;
                 line-height: 1.45;
             }
 
@@ -1083,10 +1131,13 @@ rel="stylesheet">
                       {% assign item_kind = item.collection | capitalize %}
                       {% if item.collection == "poems" %}{% assign item_prefix = "poem" %}{% else %}{% assign item_prefix = "reflection" %}{% endif %}
                       <a class="writing-item" href="#{{ item_prefix }}-{{ item.title | slugify }}" data-reading="{{ item_prefix }}-{{ item.title | slugify }}">
-                        <span class="writing-date">{{ item_kind | escape }}{% if item.date %} · {{ item.date | date: "%d %b %Y" }}{% endif %}</span>
+                        <span class="writing-meta">
+                          <span class="writing-type">{{ item_kind | escape }}</span>
+                          {% if item.date %}<time class="writing-date" datetime="{{ item.date | date: "%Y-%m-%d" }}">{{ item.date | date: "%d %b %Y" }}</time>{% endif %}
+                        </span>
                         <span>
                           <span class="writing-title">{{ item.title | escape }}</span>
-                          <span class="writing-description">{{ item.description | escape }}</span>
+                          {% if item.description %}<span class="writing-description">{{ item.description | escape }}</span>{% endif %}
                         </span>
                         <span class="writing-arrow" aria-hidden="true">↗</span>
                       </a>
