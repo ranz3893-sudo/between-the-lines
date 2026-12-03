@@ -1149,6 +1149,37 @@ rel="stylesheet">
             .contact-details { margin: 30px 0; }
         }
 
+        /* POEM READING SPACING — consistent on every individual poem page */
+        .reading-content {
+            white-space: normal;
+            line-height: 1.7;
+        }
+
+        .reading-content p {
+            margin: 0;
+        }
+
+        /* Markdown paragraphs represent stanzas; hard line breaks stay close. */
+        .reading-content p + p {
+            margin-top: 16px;
+        }
+
+        @media (max-width: 700px) {
+            .reading-content {
+                line-height: 1.7;
+            }
+
+            .reading-content p + p {
+                margin-top: 16px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .reading-content {
+                line-height: 1.7;
+            }
+        }
+
     </style>
 </head>
 
