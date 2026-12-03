@@ -753,6 +753,151 @@ rel="stylesheet">
         font-size: 18px;
     }
     }
+
+        /* =========================
+           REFINED MOBILE PRESENTATION
+           Keeps the original literary visual identity
+        ========================= */
+
+        .writing-title,
+        .writing-description {
+            display: block;
+        }
+
+        .writing-description {
+            line-height: 1.6;
+        }
+
+        .featured-title {
+            line-height: 1.32;
+            overflow-wrap: anywhere;
+        }
+
+        .poem-preview {
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 700px) {
+            .header-inner {
+                padding: 17px 0 14px;
+            }
+
+            .brand {
+                font-size: clamp(27px, 7.5vw, 33px);
+            }
+
+            .brand-subtitle {
+                margin-top: 3px;
+                font-size: 9px;
+                letter-spacing: 2.2px;
+            }
+
+            .main-nav {
+                gap: 18px;
+                margin-top: 15px;
+            }
+
+            .main-nav a {
+                font-size: 12px;
+            }
+
+            .hero {
+                min-height: 360px;
+                padding: 58px 0;
+            }
+
+            .hero .eyebrow {
+                letter-spacing: 2.1px;
+            }
+
+            .hero h1 {
+                max-width: 620px;
+                margin-top: 18px;
+                font-size: clamp(38px, 9vw, 54px);
+                letter-spacing: -0.8px;
+                line-height: 1.13;
+            }
+
+            .hero-description {
+                max-width: 440px;
+                margin-top: 20px;
+                font-size: 14px;
+                line-height: 1.85;
+            }
+
+            .text-link {
+                margin-top: 24px;
+            }
+
+            .section {
+                padding: 58px 0;
+            }
+
+            .featured-inner {
+                gap: 27px;
+            }
+
+            .featured-label {
+                margin-bottom: 14px;
+            }
+
+            .featured-title {
+                font-size: clamp(29px, 7.4vw, 36px);
+                line-height: 1.38;
+                letter-spacing: 0;
+            }
+
+            .featured-description {
+                margin-top: 14px;
+                line-height: 1.75;
+            }
+
+            .poem-preview {
+                padding: 21px;
+            }
+
+            .poem-preview p {
+                font-size: 16px;
+                line-height: 1.9;
+            }
+
+            .section-top {
+                margin-bottom: 28px;
+            }
+
+            .writing-item {
+                padding: 19px 0;
+            }
+
+            .writing-title {
+                font-size: 20px;
+                line-height: 1.45;
+            }
+
+            .writing-description {
+                margin-top: 5px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .main-nav {
+                gap: 14px;
+            }
+
+            .main-nav a {
+                font-size: 11px;
+            }
+
+            .hero h1 {
+                font-size: 37px;
+            }
+
+            .featured-title {
+                font-size: 29px;
+            }
+        }
+
     </style>
 </head>
 
@@ -1068,7 +1213,7 @@ rel="stylesheet">
                 const message = document.getElementById("contact-message").value.trim();
 
                 // Replace this address with your own email address before publishing.
-                const recipient = "";
+                const recipient = "ranz3893@gmail.com";
                 if (!recipient) {
                     alert("The contact form is not connected yet. Add your email address in the website code before publishing.");
                     return;
