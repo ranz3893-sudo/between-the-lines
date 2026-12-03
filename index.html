@@ -1069,7 +1069,7 @@ rel="stylesheet">
             font-size: 20px;
             line-height: 1.95;
             letter-spacing: 0;
-            white-space: normal;
+            white-space: pre-line;
             overflow-wrap: break-word;
         }
 
@@ -1137,9 +1137,16 @@ rel="stylesheet">
             }
         }
 
-        /* Match individual poem stanza spacing to the featured poem preview. */
-        .reading-content p + p {
-            margin-top: 16px;
+    
+        /* CONTACT PAGE REFINEMENTS */
+        .contact-page-heading { padding-bottom: 47px; }
+        .contact-details { margin: 30px 0; }
+        .contact-icon { width: 32px; font-size: 27px; }
+        .contact-content input::placeholder,
+        .contact-content textarea::placeholder { color: #a09b92; opacity: 1; }
+        @media (max-width: 600px) {
+            .contact-page-heading { padding-bottom: 34px; }
+            .contact-details { margin: 30px 0; }
         }
 
     </style>
@@ -1353,7 +1360,7 @@ rel="stylesheet">
 
         <!-- CONTACT PAGE -->
         <section id="contact" class="page">
-            <div class="page-heading container">
+            <div class="page-heading container contact-page-heading">
                 <p class="eyebrow">Letters are welcome</p>
                 <h1>Contact</h1>
                 <p>Have a thought, a response, or a few words to share? You can use the form below to open an email draft.</p>
@@ -1377,13 +1384,13 @@ rel="stylesheet">
     
                 <form id="contact-form">
                     <label for="contact-name">Your name</label>
-                    <input id="contact-name" name="name" type="text" autocomplete="name" required>
+                    <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Enter your name" required>
 
                     <label for="contact-email">Your email</label>
-                    <input id="contact-email" name="email" type="email" autocomplete="email" required>
+                    <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
 
                     <label for="contact-message">Your message</label>
-                    <textarea id="contact-message" name="message" required></textarea>
+                    <textarea id="contact-message" name="message" placeholder="Write your thoughts here..." required></textarea>
 
                     <button class="button" type="submit">Prepare email →</button>
                     <p class="form-note">This form opens your email application. It does not send or store messages on this website.</p>
